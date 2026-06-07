@@ -4,6 +4,8 @@
 Local-only desktop sticky notes app. No server, no API, no telemetry.
 Built with Electron + React + TypeScript.
 
+**Repo:** https://github.com/mafecafe/sticky-notes-app
+
 ## Architecture Decisions
 | Decision | Choice | Reason |
 |---|---|---|
