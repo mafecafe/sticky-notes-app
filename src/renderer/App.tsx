@@ -5,7 +5,7 @@ import type { Note } from '../shared/types';
 
 const DEFAULT_NOTE: Note = {
   id: uuidv4(),
-  color: '#FEFB9E',
+  color: '#FAFAF5',
   position: { x: 100, y: 100 },
   size: { width: 300, height: 400 },
   items: [],

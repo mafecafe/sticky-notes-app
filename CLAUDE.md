@@ -38,10 +38,23 @@ Built with Electron + React + TypeScript.
 - `src/renderer/App.tsx` — UI root
 - `src/shared/types.ts` — shared types, never import main-process modules here
 
+## UI Conventions
+- Default note colour: `#FAFAF5` (off-white). Yellow (`#FEFB9E`) was the original default — if the saved `notes.json` still has the old value, patch it manually or delete the file to reset.
+- All text (inputs, textareas, buttons) uses a monospace stack: `ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace`. Inputs must have `font-family: inherit` — browsers do not inherit font-family on form elements by default.
+- Checkboxes use `accent-color: #888` for a neutral grey tick/border.
+
+## Known Environment Quirk — Node v21 + Electron binary install
+`@electron/get` (used by `node_modules/electron/install.js`) is ESM-only and cannot be `require()`d on Node v21. The postinstall script was patched to use `import('@electron/get')` (dynamic import). After any `npm install` that reinstalls the `electron` package, re-run:
+```
+node node_modules/electron/install.js
+```
+The clean fix is to upgrade to Node v22 LTS where this works out of the box.
+
 ## Change Log
 | Date | Change | Why |
 |---|---|---|
 | 2026-06-07 | Initial scaffold | Project start |
+| 2026-06-07 | Default colour → `#FAFAF5`, monospace font, grey checkboxes | Visual polish |
 
 ## Known Constraints
 - Window must be frameless; drag is handled via `-webkit-app-region: drag`
